@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1" author="rasan">
+        <createTable tableName="user" schemaName="bank_card_application">
+            <column name="id" type="bigserial" remarks="идентификатор">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="username" type="varchar(50)" remarks="имя пользователя">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="password" type="varchar(255)" remarks="пароль">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role" type="varchar(20)" remarks="роль пользователя">
+                <constraints nullable="false" checkConstraint="role IN ('ADMIN', 'USER')"/>
+            </column>
+            <column name="enabled" type="boolean" remarks="активен ли пользователь" defaultValueBoolean="true">
+                <constraints nullable="false" />
+            </column>
+            <column name="created_at" type="timestamptz" remarks="дата и время создания записи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamptz" remarks="дата и время обновления записи">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

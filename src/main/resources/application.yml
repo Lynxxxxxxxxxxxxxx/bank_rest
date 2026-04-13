@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: bank-card-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/bankcard_database}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        default_schema: bank_card_application
+
+  liquibase:
+    change-log: classpath:/db/migration/changelog-master.xml
+    enabled: true
+
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+      expiration: 3600000
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    url: /v3/api-docs
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  show-actuator: false
+app:
+  encryption:
+    secret-key: ${APP_ENCRYPTION_SECRET_KEY}
+

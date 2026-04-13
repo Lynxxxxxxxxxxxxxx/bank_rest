@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="2" author="rasan">
+        <createTable tableName="card" schemaName="bank_card_application">
+            <column name="id" type="bigserial" remarks="идентификатор">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="encrypted_card_number" type="varchar(512)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="last_four_digits" type="varchar(4)" remarks="последние 4 цифры карты">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="bigint" remarks="владелец карты">
+                <constraints nullable="false"
+                             foreignKeyName="fk_card_user"
+                             referencedTableName="user"
+                             referencedColumnNames="id"
+                             referencedTableSchemaName="bank_card_application"/>
+            </column>
+            <column name="expiration_date" type="date" remarks="срок действия карты">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(20)" remarks="статус карты" defaultValue="ACTIVE">
+                <constraints nullable="false"
+                             checkConstraint="status IN ('ACTIVE', 'PENDING_BLOCK', 'BLOCKED', 'EXPIRED')"/>
+            </column>
+            <column name="balance" type="numeric(19,2)" remarks="баланс" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamptz" remarks="дата и время создания записи">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamptz" remarks="дата и время обновления записи">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
